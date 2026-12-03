@@ -27,3 +27,4 @@ Each entry begins with a category:
 - [ ] **Usability** Add return to "this month" button when period is not this
       month, same for other units
 - [ ] **Calendar** Import holidays from an iCalendar file
+- [ ] **Supportability** Require Node 26 and remove the Temporal polyfill

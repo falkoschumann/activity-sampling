@@ -1,21 +1,26 @@
-@startuml
+@startuml business-context
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 
 LAYOUT_LEFT_RIGHT()
 
-title "System Context Diagram for Activity Sampling System"
+title "System Context Diagram for Activity Sampling"
 
-Person(softwareDeveloper, "Software Developer", "Wants to track his/her activities.")
-Person(productOwner, "Product Owner", "Wants to analyze the effort.")
+Person(softwareDeveloper, "Software Developer", "Tracks their activities.")
+Person(productOwner, "Product Owner", "Analyzes the effort.")
 
 System(activitySampling, "Activity Sampling", "Periodically asks the user about their current activity and logs it for analysis.")
 
-SystemDb_Ext(eventStore, "Event Store", "Stores the logged activities.")
+SystemDb_Ext(activityLog, "Activity Log", "Stores the logged activities.")
+System_Ext(notifications, "Notifications", "Notification system of the operating system.")
+System_Ext(calendar, "Calendar", "Provides holidays and vacations. Planned as iCalendar feed.")
+System_Ext(timesheetSystem, "Timesheet System", "Imports timesheets, e.g. Harvest.")
 
-Rel(softwareDeveloper, activitySampling, "Log activity")
-Rel(productOwner, activitySampling, "Analyze effort")
-Rel(activitySampling, eventStore, "Store protocol")
+Rel(softwareDeveloper, activitySampling, "Logs activity")
+Rel(productOwner, activitySampling, "Analyzes effort")
+Rel(activitySampling, activityLog, "Records and reads activities")
+Rel(activitySampling, notifications, "Sends notification, receives click")
+Rel(calendar, activitySampling, "Provides holidays and vacations")
+Rel(activitySampling, timesheetSystem, "Exports timesheet", "Harvest format")
 
 SHOW_FLOATING_LEGEND()
-Lay_Left(LEGEND(), eventStore)
 @enduml

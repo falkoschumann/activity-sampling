@@ -22,11 +22,15 @@ language.
 
 ## Architecture
 
-The repository is a monorepo with Bun workspaces, compatible with NPM
-workspaces:
+The repository contains one Electron desktop app:
 
-- `apps` contains applications to be delivered.
-- `packages` contains libraries and shared configuration.
+- `src/main` contains the main process with application, infrastructure and the
+  menu.
+- `src/preload` exposes the IPC channels to the renderer.
+- `src/renderer` contains the user interface with one window per page.
+- `src/shared` contains the domain and the IPC channels shared by all processes.
+- The domain model (ESDM) lives in `domain.esdm.yaml`, `activity-sampling/` and
+  `integration/`.
 
 ## Architecture Documentation
 
@@ -35,4 +39,4 @@ structural changes, and update it when the architecture changes.
 
 ## Commits
 
-Use the scopes `desktop` for the app and `model` for the ESDM model.
+Use the scope `model` for the ESDM model. Changes to the app need no scope.
