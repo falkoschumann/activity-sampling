@@ -14,7 +14,7 @@ const options: Configuration = {
     "!.vscode/*",
     "!coverage/*",
     "!data/*",
-    "!doc/*",
+    "!docs/*",
     "!migration/*",
     "!src/*",
     "!test/*",

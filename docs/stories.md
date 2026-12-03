@@ -100,4 +100,4 @@ Stories marked with ❗are planned for the next release.
 
 ## Architecture
 
-[Architecture Communication Canvas](https://html-preview.github.io/?url=https://github.com/falkoschumann/activity-sampling/blob/main/doc/acc.html)
+[Architecture Communication Canvas](README.md)

@@ -28,6 +28,11 @@ workspaces:
 - `apps` contains applications to be delivered.
 - `packages` contains libraries and shared configuration.
 
+## Architecture Documentation
+
+Read the [Architecture Communication Canvas](docs/README.md) before making
+structural changes, and update it when the architecture changes.
+
 ## Commits
 
 Use the scopes `desktop` for the app and `model` for the ESDM model.
