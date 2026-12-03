@@ -3,6 +3,7 @@
 # Common
 data/
 dist/
+docs/README.html
 !test/**/data/
 testdata/
 tmp/
