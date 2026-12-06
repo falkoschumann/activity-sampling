@@ -37,15 +37,15 @@ start: prepare
 doc: $(DIAGRAM_FILES)
 
 domain:
-	esdm view --directory docs/domain
+	esdm view
 
 domain-detailed:
-	esdm view --directory docs/domain --with-details
+	esdm view --with-details
 
 check: test check-esdm check-typing check-eslint check-stylelint check-prettier check-sheriff
 
 check-esdm:
-	esdm lint --directory docs/domain
+	esdm lint
 
 check-typing:
 	$(RUN) tsc --build
