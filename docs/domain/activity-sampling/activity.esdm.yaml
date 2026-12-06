@@ -1,3 +1,4 @@
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: aggregate
 name: activity
@@ -44,6 +45,7 @@ invariants:
   - name: cycle-time
     rule: Calculate the cycle time for each task as difference between finish and start.
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: command
 name: log-activity
@@ -86,6 +88,7 @@ actors:
   - software-developer
   - notifier
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: command
 name: export-timesheet
@@ -108,6 +111,7 @@ publishes:
 actors:
   - software-developer
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: event
 name: logged
@@ -138,6 +142,7 @@ data:
       type: string
   required: [timestamp, duration, client, project, task, notification]
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: event
 name: timesheet-exported

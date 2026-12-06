@@ -1,3 +1,4 @@
+# $schema: schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: external-system
 name: calendar
@@ -7,6 +8,7 @@ direction: inbound
 capabilities:
   - Provides holidays as an iCalendar feed.
 ---
+# $schema: schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: external-system
 name: timesheet
@@ -16,6 +18,7 @@ direction: outbound
 capabilities:
   - Export timesheet to a timesheet system.
 ---
+# $schema: schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: external-system
 name: notifications

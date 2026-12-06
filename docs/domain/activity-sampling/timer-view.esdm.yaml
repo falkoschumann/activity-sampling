@@ -1,0 +1,64 @@
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: read-model
+name: timer-view
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+projections:
+  - boundedContext: activity-sampling
+    aggregate: timer
+    event: started
+    rule: Set running and reset progress.
+  - boundedContext: activity-sampling
+    aggregate: timer
+    event: stopped
+    rule: Set non-running.
+  - boundedContext: activity-sampling
+    aggregate: timer
+    event: ticked
+    rule: Update progress.
+  - boundedContext: activity-sampling
+    aggregate: timer
+    event: elapsed
+    rule: Memorize timestamp and duration of current interval.
+schema:
+  type: object
+  properties:
+    isRunning:
+      type: boolean
+    elapsedTime:
+      type: string
+      format: duration
+    progress:
+      type: number
+  required: [isRunning, elapsedTime, progress]
+---
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: query
+name: get-current-interval
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+readModel: timer-view
+result:
+  type: object
+  properties:
+    isRunning:
+      type: boolean
+      default: false
+    interval:
+      type: string
+      format: duration
+      default: "PT30M"
+    remainingTime:
+      type: string
+      format: duration
+      default: "PT30M"
+    progress:
+      type: number
+      default: 0
+  required: [isRunning, interval, remainingTime, progress]
+actors:
+  - software-developer

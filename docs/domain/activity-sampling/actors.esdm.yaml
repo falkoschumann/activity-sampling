@@ -1,3 +1,4 @@
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: actor
 name: software-developer
@@ -8,6 +9,7 @@ type: human
 responsibilities:
   - Want to track his/her activities.
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: actor
 name: product-owner
@@ -18,6 +20,7 @@ type: human
 responsibilities:
   - Want to analyze the effort.
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: actor
 name: calendar
@@ -30,6 +33,7 @@ responsibilities:
 backedBy:
   - calendar
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: actor
 name: notifier

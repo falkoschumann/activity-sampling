@@ -1,3 +1,4 @@
+# $schema: schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: domain
 name: activity-sampling

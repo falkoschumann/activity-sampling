@@ -1,3 +1,4 @@
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: aggregate
 name: holiday
@@ -27,6 +28,7 @@ invariants:
   - name: valid-duration
     rule: If a duration is provided, it must be a positive and maximum of 24 hours.
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: command
 name: sync-holidays
@@ -43,6 +45,7 @@ publishes:
 actors:
   - calendar
 ---
+# $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: event
 name: holidays-changed

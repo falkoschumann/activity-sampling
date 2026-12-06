@@ -1,0 +1,150 @@
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: read-model
+name: timesheet-view
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+projections:
+  - boundedContext: activity-sampling
+    aggregate: activity
+    event: logged
+    rule: Append the activity entry to the timesheet.
+  - boundedContext: activity-sampling
+    aggregate: settings
+    event: changed
+    rule: Memorize the capacity.
+  - boundedContext: activity-sampling
+    aggregate: holiday
+    event: holidays-changed
+    rule: Update the holidays list.
+  - boundedContext: activity-sampling
+    aggregate: vacation
+    event: vacations-changed
+    rule: Update the vacation list.
+schema:
+  type: object
+  properties:
+    entries:
+      type: array
+      items:
+        type: TimesheetViewEntry
+    holidays:
+      type: array
+      items:
+        type: Holiday
+    vacations:
+      type: array
+      items:
+        type: Vacation
+    capacity:
+      type: string
+      format: duration
+  required: [entries, holidays, vacations, capacity]
+---
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: query
+name: get-recent-activities
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+readModel: timesheet-view
+parameters:
+  type: object
+  properties:
+    today:
+      type: string
+      format: date
+    timezone:
+      type: string
+  required: [today, timezone]
+result:
+  type: array
+  items:
+    type: object
+    properties:
+      workingDays:
+        type: array
+        items: WorkingDay
+      timeSummary:
+        type: TimeSummary
+    required: [workingDays, timeSummary]
+actors:
+  - software-developer
+constraints:
+  - name: determine-period
+    rule: The period is the last 30 days from the specified today date, inclusive.
+  - name: calculate-summary
+    rule: Calculate the total hours worked today, yesterday, this week and this month.
+---
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: query
+name: get-timesheet
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+readModel: timesheet-view
+parameters:
+  type: object
+  properties:
+    from:
+      type: string
+      format: date
+    to:
+      type: string
+      format: date
+    today:
+      type: string
+      format: date
+    timezone:
+      type: string
+    client:
+      type: string
+    project:
+      type: string
+    isDisplayCategory:
+      type: boolean
+      default: false
+  required: [from, to, today, timezone, isDisplayCategory]
+result:
+  type: object
+  properties:
+    entries:
+      type: array
+      items:
+        type: TimesheetEntry
+    totalHours:
+      type: string
+      format: duration
+    capacity:
+      type: Capacity
+    clients:
+      type: array
+      items:
+        type: string
+    projects:
+      type: array
+      items:
+        type: string
+  required: [entries, totalHours, capacity, clients, projects]
+actors:
+  - software-developer
+constraints:
+  - name: filter-time-range
+    rule: Filter activities by the specified time range.
+  - name: summarize-hours
+    rule: Summarize the hours worked on tasks by day.
+  - name: calculate-total-hours
+    rule: Calculate the total hours worked in the specified time range.
+  - name: take-days-off-into-account
+    rule: Take into account holidays and vacations when calculating the capacity.
+  - name: filter-client
+    rule: Filter activities by the specified client.
+  - name: filter-project
+    rule: Filter activities by the specified project.
+  - name: display-category
+    rule:
+      If enabled, group activities by date, client, project, task, and category; otherwise, do not
+      group by category.

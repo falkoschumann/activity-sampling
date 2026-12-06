@@ -1,0 +1,40 @@
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: read-model
+name: settings-view
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+projections:
+  - boundedContext: activity-sampling
+    aggregate: settings
+    event: changed
+    rule: Update the settings.
+schema:
+  type: Settings
+---
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: query
+name: get-settings
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+readModel: settings-view
+result:
+  type: object
+  properties:
+    capacity:
+      type: string
+      format: duration
+      default: "PT40H"
+    categories:
+      type: array
+      items:
+        type: string
+      default: ["", "Feature", "Rework"]
+    firstName:
+      type: string
+    lastName:
+      type: string
+  required: [capacity, categories]
