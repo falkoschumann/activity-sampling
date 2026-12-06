@@ -29,8 +29,7 @@ The repository contains one Electron desktop app:
 - `src/preload` exposes the IPC channels to the renderer.
 - `src/renderer` contains the user interface with one window per page.
 - `src/shared` contains the domain and the IPC channels shared by all processes.
-- The domain model (ESDM) lives in `domain.esdm.yaml`, `activity-sampling/` and
-  `integration/`.
+- The domain model (ESDM) lives in `docs/domain/`.
 
 ## Architecture Documentation
 
