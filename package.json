@@ -23,8 +23,6 @@
   },
   "main": "./out/main/index.js",
   "scripts": {
-    "test": "vitest run",
-    "watch": "vitest watch",
     "start": "electron-vite preview",
     "dev": "electron-vite dev --watch",
     "build": "electron-vite build",
@@ -33,7 +31,17 @@
     "build:win": "electron-builder --win --x64",
     "build:mac": "electron-builder --mac --arm64",
     "build:linux": "electron-builder --linux --x64",
-    "postinstall": "electron-builder install-app-deps"
+    "dist": "electron-builder",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest watch",
+    "test:e2e": "playwright test",
+    "test:e2e:coverage": "E2E_COVERAGE=1 playwright test",
+    "lint": "eslint . && stylelint \"**/*.scss\" --ignore-path .gitignore",
+    "lint:fix": "eslint --fix . && stylelint \"**/*.scss\" --fix --ignore-path .gitignore",
+    "check-types": "tsc --build",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write ."
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -15,11 +15,11 @@ SHELL := /bin/bash
 
 DEPENDENCY_UPDATER := dependabot[bot]
 
-all: dist doc check
+all: dist check doc
 
 clean:
 	rm -rf coverage out testdata
-	rm -rf node_modules/.tmp
+	rm -rf node_modules/.cache
 
 distclean: clean
 	rm -rf dist
@@ -34,68 +34,46 @@ dist: build
 start: prepare
 	$(PM) run start
 
-doc: $(DIAGRAM_FILES)
-
-domain:
-	esdm view
-
-domain-detailed:
-	esdm view --with-details
-
-check: test check-esdm check-typing check-eslint check-stylelint check-prettier check-sheriff
-
-check-esdm:
-	esdm lint
-
-check-typing:
-	$(RUN) tsc --build
-
-check-eslint:
-	$(RUN) eslint .
-
-check-stylelint:
-	$(RUN) stylelint "**/*.scss" --ignore-path .gitignore
-
-check-prettier:
-	$(RUN) prettier --check .
-
-check-sheriff:
-	$(RUN) sheriff verify
-
-fix: fix-eslint fix-stylelint fix-prettier
-
-fix-eslint:
-	$(RUN) eslint --fix .
-
-fix-stylelint:
-	$(RUN) stylelint "**/*.scss" --fix --ignore-path .gitignore
-
-fix-prettier:
-	$(RUN) prettier --write .
-
 dev: prepare
 	$(PM) run dev
 
+doc: $(DIAGRAM_FILES)
+
+esdm-visualizer:
+	docker run --rm --publish 4000:3000 --volume .:/data impierce/esdm-visualizer
+
+check: coverage
+	$(PM) run lint
+# TODO integrate sheriff into linting
+	$(RUN) sheriff verify
+	$(PM) run check-types
+	$(PM) run format
+	esdm lint
+
+fix: prepare
+	$(PM) run lint:fix
+	$(PM) run format:fix
+
 test: prepare
-	$(PM) run test -- --coverage
+	$(PM) run test
+
+coverage: prepare
+	$(PM) run test:coverage
 
 watch: prepare
-	$(PM) run watch
+	$(PM) run test:watch
 
-unit-tests: prepare
-	$(RUN) vitest run unit
+e2e: build
+	$(PM) run test:e2e
 
-integration-tests: prepare
-	$(RUN) vitest run integration
-
-e2e-tests: prepare
-	$(RUN) vitest run e2e
-
-build: prepare
-	$(PM) run build
+e2e-coverage: build
+	$(PM) run test:e2e:coverage
 
 build-docker:
 	docker compose run --rm build
+
+build: prepare
+	$(PM) run build
 
 prepare: version
 ifdef CI
@@ -124,9 +102,7 @@ endif
 
 .PHONY: \
 	all clean distclean dist \
-	start doc domain domain-detailed \
-	check check-esdm check-typing check-eslint check-stylelint check-prettier check-sheriff \
-	fix fix-eslint fix-stylelint fix-prettier \
-	dev test watch unit-tests integration-tests e2e-tests \
-	build-docker \
-	build prepare version
+	start dev doc esdm-visualizer \
+	check fix \
+	test coverage watch e2e e2e-coverage \
+	build-docker build prepare version
