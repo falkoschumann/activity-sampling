@@ -16,11 +16,11 @@ projections:
     rule: Memorize the capacity.
   - boundedContext: activity-sampling
     aggregate: holiday
-    event: holidays-changed
+    event: changed
     rule: Update the holidays list.
   - boundedContext: activity-sampling
     aggregate: vacation
-    event: vacations-changed
+    event: changed
     rule: Update the vacation list.
 schema:
   type: object
@@ -28,15 +28,15 @@ schema:
     entries:
       type: array
       items:
-        type: TimesheetViewEntry
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=timesheet-view-entry
     holidays:
       type: array
       items:
-        type: Holiday
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=holiday
     vacations:
       type: array
       items:
-        type: Vacation
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=vacation
     capacity:
       type: string
       format: duration
@@ -66,9 +66,10 @@ result:
     properties:
       workingDays:
         type: array
-        items: WorkingDay
+        items:
+          $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=working-day
       timeSummary:
-        type: TimeSummary
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=time-summary
     required: [workingDays, timeSummary]
 actors:
   - software-developer
@@ -114,12 +115,12 @@ result:
     entries:
       type: array
       items:
-        type: TimesheetEntry
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=timesheet-entry
     totalHours:
       type: string
       format: duration
     capacity:
-      type: Capacity
+      $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=capacity
     clients:
       type: array
       items:

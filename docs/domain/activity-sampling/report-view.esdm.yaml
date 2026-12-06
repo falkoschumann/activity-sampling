@@ -16,7 +16,7 @@ schema:
     activities:
       type: array
       items:
-        type: Activity
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=activity
     categories:
       type: array
       items:
@@ -54,7 +54,7 @@ result:
     data:
       type: array
       items:
-        type: BurnUpData
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=burn-up-data
       default: []
     totalThroughput:
       type: integer
@@ -117,7 +117,7 @@ result:
     cycleTimes:
       type: array
       items:
-        type: EstimateEntry
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=estimate-entry
       default: []
     totalCount:
       type: integer
@@ -162,7 +162,7 @@ result:
     entries:
       type: array
       items:
-        type: ReportEntry
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=report-entry
     totalHours:
       type: string
       format: duration
@@ -204,9 +204,9 @@ result:
     histogram:
       type: array
       items:
-        type: Histogram
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=histogram
     median:
-      type: Median
+      $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=median
     totalCount:
       type: integer
   required: [histogram, median, totalCount]

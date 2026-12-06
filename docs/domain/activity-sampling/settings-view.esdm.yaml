@@ -11,7 +11,7 @@ projections:
     event: changed
     rule: Update the settings.
 schema:
-  type: Settings
+  $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=settings
 ---
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1

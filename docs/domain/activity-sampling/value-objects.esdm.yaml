@@ -86,6 +86,34 @@ schema:
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: value-object
+name: logged-activity
+scope:
+  domain: activity-sampling
+  boundedContext: activity-sampling
+schema:
+  type: object
+  properties:
+    timestamp:
+      type: string
+      format: date-time
+    duration:
+      type: string
+      format: duration
+    client:
+      type: string
+    project:
+      type: string
+    task:
+      type: string
+    notes:
+      type: string
+    category:
+      type: string
+  required: [timestamp, duration, client, project, task]
+---
+# $schema: ../schemas/core/v1.yaml
+apiVersion: schema.esdm.io/core/v1
+kind: value-object
 name: median
 scope:
   domain: activity-sampling
@@ -293,6 +321,6 @@ schema:
     activities:
       type: array
       items:
-        type: RecentActivity
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=recent-activity
       default: []
-    required: [date, activities]
+  required: [date, activities]

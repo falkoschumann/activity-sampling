@@ -48,7 +48,7 @@ invariants:
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: command
-name: log-activity
+name: log
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
@@ -102,7 +102,7 @@ data:
     timesheets:
       type: array
       items:
-        type: TimesheetEntry
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=timesheet-entry
     filename:
       type: string
   required: [timesheets, filename]
@@ -158,5 +158,5 @@ data:
     timesheets:
       type: array
       items:
-        type: TimesheetData
-    required: [filename, timesheets]
+        $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=timesheet-data
+  required: [filename, timesheets]

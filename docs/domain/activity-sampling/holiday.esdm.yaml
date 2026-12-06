@@ -31,7 +31,7 @@ invariants:
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: command
-name: sync-holidays
+name: sync
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
@@ -39,16 +39,16 @@ scope:
 data:
   type: array
   items:
-    type: Holiday
+    $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=holiday
 publishes:
-  - holidays-changed
+  - changed
 actors:
   - calendar
 ---
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: event
-name: holidays-changed
+name: changed
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
@@ -56,4 +56,4 @@ scope:
 data:
   type: array
   items:
-    type: Holiday
+    $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=holiday

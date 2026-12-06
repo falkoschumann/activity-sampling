@@ -22,11 +22,11 @@ functions:
             holidays:
               type: array
               items:
-                type: Holiday
+                $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=holiday
             vacations:
               type: array
               items:
-                type: Vacation
+                $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/aggregate=vacation
             capacity:
               type: string
               format: duration

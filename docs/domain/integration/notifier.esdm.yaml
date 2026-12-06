@@ -12,7 +12,7 @@ state:
   type: object
   properties:
     lastActivity:
-      type: LoggedActivity
+      $ref: esdm:domain=activity-sampling/bounded-context=activity-sampling/value-object=logged-activity
     duration:
       type: string
       format: duration
@@ -42,4 +42,4 @@ reactions:
     emits:
       - boundedContext: activity-sampling
         aggregate: activity
-        command: log-activity
+        command: log
