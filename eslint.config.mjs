@@ -56,4 +56,9 @@ export default defineConfig(
       ],
     },
   },
+  {
+    // eslint-plugin-headers 1.3.5 finds no header in files without code
+    files: ["**/env.d.ts"],
+    rules: { "headers/header-format": "off" },
+  },
 );
