@@ -1,7 +1,7 @@
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: aggregate
-name: timer
+name: interval
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
@@ -10,6 +10,9 @@ identifiedBy:
   value: default
 state:
   type: {}
+invariants:
+  - name: positive-interval
+    rule: The interval must be greater than zero.
 ---
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
@@ -18,7 +21,7 @@ name: start
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-  aggregate: timer
+  aggregate: interval
 data:
   type: object
   properties:
@@ -31,9 +34,6 @@ publishes:
   - started
 actors:
   - software-developer
-constraints:
-  - name: positive-interval
-    rule: Interval must be greater than zero.
 ---
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
@@ -42,7 +42,7 @@ name: stop
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-  aggregate: timer
+  aggregate: interval
 data:
   type: {}
 publishes:
@@ -57,7 +57,7 @@ name: tick
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-  aggregate: timer
+  aggregate: interval
 data:
   type: object
   properties:
@@ -86,7 +86,7 @@ name: started
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-  aggregate: timer
+  aggregate: interval
 data:
   type: object
   properties:
@@ -106,7 +106,7 @@ name: stopped
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-  aggregate: timer
+  aggregate: interval
 data:
   type: object
   properties:
@@ -121,7 +121,7 @@ name: ticked
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-  aggregate: timer
+  aggregate: interval
 data:
   type: object
   properties:
@@ -142,13 +142,15 @@ name: elapsed
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-  aggregate: timer
+  aggregate: interval
 data:
   type: object
   properties:
     duration:
       type: string
       format: duration
+    timer:
+      type: string
     notification:
       type: string
   required: [duration, timer, notification]

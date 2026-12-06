@@ -1,25 +1,25 @@
 # $schema: ../schemas/core/v1.yaml
 apiVersion: schema.esdm.io/core/v1
 kind: read-model
-name: timer-view
+name: interval-view
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
 projections:
   - boundedContext: activity-sampling
-    aggregate: timer
+    aggregate: interval
     event: started
     rule: Set running and reset progress.
   - boundedContext: activity-sampling
-    aggregate: timer
+    aggregate: interval
     event: stopped
     rule: Set non-running.
   - boundedContext: activity-sampling
-    aggregate: timer
+    aggregate: interval
     event: ticked
     rule: Update progress.
   - boundedContext: activity-sampling
-    aggregate: timer
+    aggregate: interval
     event: elapsed
     rule: Memorize timestamp and duration of current interval.
 schema:
@@ -41,7 +41,7 @@ name: get-current-interval
 scope:
   domain: activity-sampling
   boundedContext: activity-sampling
-readModel: timer-view
+readModel: interval-view
 result:
   type: object
   properties:

@@ -19,11 +19,11 @@ state:
       format: date-time
 startsWhen:
   - boundedContext: activity-sampling
-    aggregate: timer
+    aggregate: interval
     event: started
 endsWhen:
-  - name: stop-timer
-    condition: The timer is stopped.
+  - name: interval-stopped
+    condition: The interval is stopped.
 timers:
   - name: progress
     after:
@@ -32,14 +32,14 @@ timers:
 reactions:
   - when:
       boundedContext: activity-sampling
-      aggregate: timer
+      aggregate: interval
       event: started
     rule: Start the timer.
     setTimers:
       - progress
   - when:
       boundedContext: activity-sampling
-      aggregate: timer
+      aggregate: interval
       event: stopped
     rule: Stop the timer.
     cancelTimers:
@@ -49,5 +49,5 @@ reactions:
     rule: Tick the timer.
     emits:
       - boundedContext: activity-sampling
-        aggregate: timer
+        aggregate: interval
         command: tick

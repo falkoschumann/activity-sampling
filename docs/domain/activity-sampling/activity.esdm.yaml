@@ -40,6 +40,8 @@ invariants:
     rule: The project must not be empty or contains only whitespaces.
   - name: non-empty-task
     rule: The task must not be empty or contains only whitespaces.
+  - name: positive-duration
+    rule: The duration of a logged activity must be greater than zero.
   - name: total-hours
     rule: Calculate the total sum of hours per task.
   - name: cycle-time
@@ -73,15 +75,6 @@ data:
     category:
       type: string
   required: [timestamp, duration, client, project, task]
-constraints:
-  - name: non-empty-client
-    rule: Client must not be empty.
-  - name: non-empty-project
-    rule: Project must not be empty.
-  - name: non-empty-task
-    rule: Task must not be empty.
-  - name: valid-duration
-    rule: Duration must be greater than zero.
 publishes:
   - logged
 actors:

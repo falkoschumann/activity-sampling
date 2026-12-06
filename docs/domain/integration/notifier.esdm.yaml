@@ -23,11 +23,11 @@ invariants:
     rule: Open the app when the user clicks on the notification and no last activity is stored.
 startsWhen:
   - boundedContext: activity-sampling
-    aggregate: timer
+    aggregate: interval
     event: started
 endsWhen:
-  - name: stop-timer
-    condition: The timer is stopped.
+  - name: interval-stopped
+    condition: The interval is stopped.
 reactions:
   - when:
       boundedContext: activity-sampling
@@ -36,7 +36,7 @@ reactions:
     rule: Store last activity and hide notification.
   - when:
       boundedContext: activity-sampling
-      aggregate: timer
+      aggregate: interval
       event: elapsed
     rule: Read current duration and show notification with last activity if any.
     emits:
