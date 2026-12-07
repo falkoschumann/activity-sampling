@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Falko Schumann. All rights reserved. MIT license.
+// Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { StatisticsScope } from "../../../../shared/domain/read_models/get_statistics.query";
 

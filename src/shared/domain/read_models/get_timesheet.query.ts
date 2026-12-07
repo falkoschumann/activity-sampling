@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Falko Schumann. All rights reserved. MIT license.
+// Copyright (c) 2026 Falko Schumann. MIT license.
 
 import type { TimesheetView } from "./timesheet.read_model";
 import {

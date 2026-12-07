@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Falko Schumann. All rights reserved. MIT license.
+// Copyright (c) 2026 Falko Schumann. MIT license.
 
 import type { TimesheetEntry } from "../../../../shared/domain/value_objects/timesheet_entry.value_object";
 import { formatDate, formatDuration } from "../../components/formatter";

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Falko Schumann. All rights reserved. MIT license.
+// Copyright (c) 2026 Falko Schumann. MIT license.
 
 import type { RecentActivity } from "../../../../shared/domain/value_objects/recent_activity.value_object";
 import type { WorkingDay } from "../../../../shared/domain/value_objects/working_day.value_object";

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Falko Schumann. All rights reserved. MIT license.
+// Copyright (c) 2026 Falko Schumann. MIT license.
 
 import type { TimerElapsedEvent } from "../timer/timer_elapsed.event";
 import type { TimerStartedEvent } from "../timer/timer_started.event";

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Falko Schumann. All rights reserved. MIT license.
+// Copyright (c) 2026 Falko Schumann. MIT license.
 
 export const FormatStyle = Object.freeze({
   // Example: Samstag, 28. Juni 2025

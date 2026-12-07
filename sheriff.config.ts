@@ -1,11 +1,13 @@
-// Copyright (c) 2026 Falko Schumann. All rights reserved. MIT license.
+// Copyright (c) 2026 Falko Schumann. MIT license.
 
-import { sameTag, type SheriffConfig } from "@softarc/sheriff-core";
+import { sameTag, type SheriffConfig } from "@sheriff-arch/sheriff-core";
 
 export const config: SheriffConfig = {
   autoTagging: false,
   enableBarrelLess: true,
   barrelFileName: "mod.ts",
+  // Vite asset imports like `icon.png?asset`
+  ignoreFileExtensions: (defaults) => [...defaults, "png?asset"],
   entryPoints: {
     main: "src/main/index.ts",
     preload: "src/preload/index.ts",
