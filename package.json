@@ -39,7 +39,7 @@
     "test:e2e:coverage": "E2E_COVERAGE=1 playwright test",
     "lint": "eslint . && stylelint \"**/*.scss\" --ignore-path .gitignore",
     "lint:fix": "eslint --fix . && stylelint \"**/*.scss\" --fix --ignore-path .gitignore",
-    "check-types": "tsc --build",
+    "check-types": "muspellheim check-types",
     "format": "muspellheim format",
     "format:fix": "muspellheim format --fix"
   },
