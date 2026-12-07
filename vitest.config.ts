@@ -11,7 +11,6 @@ export default defineConfig({
         "src/**/infrastructure/**/*",
         // exclude layers UI and root
       ],
-      provider: "istanbul",
       reporter: ["text", "html", "cobertura", "json"],
       thresholds: {
         statements: 85,
