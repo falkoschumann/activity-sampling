@@ -11,7 +11,14 @@ export default defineConfig({
       },
     },
   },
-  preload: {},
+  preload: {
+    build: {
+      rolldownOptions: {
+        // Sandboxed preload scripts do not support ES modules.
+        output: { format: "cjs" },
+      },
+    },
+  },
   renderer: {
     build: {
       rolldownOptions: {

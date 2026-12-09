@@ -4,5 +4,5 @@
     "composite": true,
     "tsBuildInfoFile": "./node_modules/.cache/tsconfig.node.tsbuildinfo"
   },
-  "include": ["*.ts", "*.mts", "*.mjs"]
+  "include": ["*.ts", "*.mjs"]
 }

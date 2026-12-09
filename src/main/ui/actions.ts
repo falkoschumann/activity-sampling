@@ -18,7 +18,7 @@ export async function chooseDataDirectory(): Promise<string | undefined> {
 
 export function openWindow({
   rendererFile,
-  preloadFile = "index.js",
+  preloadFile = "index.cjs",
   width = 800,
   height = 600,
 }: {
