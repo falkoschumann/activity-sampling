@@ -1,5 +1,7 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
+import { resolve } from "node:path";
+
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "electron-vite";
 
@@ -23,13 +25,22 @@ export default defineConfig({
     build: {
       rolldownOptions: {
         input: {
-          burn_up_chart: "src/renderer/burn-up-chart.html",
-          estimate: "src/renderer/estimate.html",
-          log: "src/renderer/log.html",
-          report: "src/renderer/report.html",
-          settings: "src/renderer/settings.html",
-          statistics: "src/renderer/statistics.html",
-          timesheet: "src/renderer/timesheet.html",
+          burn_up_chart: resolve(
+            import.meta.dirname,
+            "src/renderer/burn-up-chart.html",
+          ),
+          estimate: resolve(import.meta.dirname, "src/renderer/estimate.html"),
+          log: resolve(import.meta.dirname, "src/renderer/log.html"),
+          report: resolve(import.meta.dirname, "src/renderer/report.html"),
+          settings: resolve(import.meta.dirname, "src/renderer/settings.html"),
+          statistics: resolve(
+            import.meta.dirname,
+            "src/renderer/statistics.html",
+          ),
+          timesheet: resolve(
+            import.meta.dirname,
+            "src/renderer/timesheet.html",
+          ),
         },
       },
     },
