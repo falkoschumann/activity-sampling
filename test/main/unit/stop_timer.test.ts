@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { EventBus, Success } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { StopTimerCommandHandler } from "../../../src/main/application/stop_timer.command_handler";
 import { createStopTimerCommand } from "../../../src/shared/domain/timer/stop_timer.command";

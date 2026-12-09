@@ -1,7 +1,5 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
-import { describe, expect, it } from "vitest";
-
 import { GetCurrentIntervalQueryHandler } from "../../../src/main/application/get_current_interval.query_handler";
 import { createTimerStartedEvent } from "../../../src/shared/domain/timer/timer_started.event";
 import { createTimerTickedEvent } from "../../../src/shared/domain/timer/timer_ticked.event";

@@ -1,48 +1,8 @@
 {
+  "extends": "@muspellheim/scripts/tsconfig/node.json",
   "compilerOptions": {
-    // Type Checking
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitAny": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedIndexedAccess": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "strict": true,
-    "strictBindCallApply": true,
-    "strictNullChecks": true,
-    "strictPropertyInitialization": true,
-    "useUnknownInCatchVariables": true,
-    // Modules
-    "allowImportingTsExtensions": false,
-    "module": "Preserve",
-    "moduleResolution": "bundler",
-    "noUncheckedSideEffectImports": true,
-    // Emit
-    "noEmit": true,
-    // JavaScript Support
-    "allowJs": true,
-    // Interop Constraints
-    "erasableSyntaxOnly": true,
-    "forceConsistentCasingInFileNames": true,
-    "verbatimModuleSyntax": true,
-    // Language and Environment
-    "jsx": "react-jsx",
-    "moduleDetection": "force",
-    "target": "esnext",
-    "useDefineForClassFields": true,
-    // Projects
-    "lib": ["ESNext"],
-    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.node.tsbuildinfo",
-    // Completeness
-    "skipLibCheck": true
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.node.tsbuildinfo"
   },
-  "include": [
-    "src/main/**/*",
-    "src/preload/**/*",
-    "src/shared/**/*",
-    "test/**/*",
-    "*.ts"
-  ]
+  "include": ["*.ts", "*.mts", "*.mjs"]
 }

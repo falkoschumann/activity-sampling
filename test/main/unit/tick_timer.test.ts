@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { EventBus, Success } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { TickTimerCommandHandler } from "../../../src/main/application/tick_timer.command_handler";
 import { createTickTimerCommand } from "../../../src/shared/domain/timer/tick_timer.command";

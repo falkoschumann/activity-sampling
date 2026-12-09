@@ -2,10 +2,9 @@
 
 import { base } from "@muspellheim/scripts/stylelint";
 
-/** @type {import("stylelint").Config} */
 const config = {
   ...base,
-  ignoreFiles: [...base.ignoreFiles, "out/**", "tmp/**"],
+  ignoreFiles: [...(base.ignoreFiles || []), "out/**", "tmp/**"],
 };
 
 export default config;

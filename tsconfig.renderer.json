@@ -1,0 +1,15 @@
+{
+  "extends": "@muspellheim/scripts/tsconfig/web.json",
+  "compilerOptions": {
+    "composite": true,
+    "types": ["@muspellheim/scripts/globals/vitest", "vite/client"],
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.renderer.tsbuildinfo"
+  },
+  "include": [
+    "src/preload/*.d.ts",
+    "src/renderer/**/*.ts",
+    "src/renderer/**/*.tsx",
+    "src/shared/**/*.ts",
+    "test/renderer/**/*.ts"
+  ]
+}

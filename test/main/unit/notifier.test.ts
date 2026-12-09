@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { EventBus, MessageRouter, MessageTracker } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { NotifierProcessManager } from "../../../src/main/application/notifier.process_manager";
 import { createLogActivityCommand } from "../../../src/shared/domain/activity/log_activity.command";

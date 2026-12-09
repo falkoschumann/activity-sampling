@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { EventBus, Success } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { StartTimerCommandHandler } from "../../../src/main/application/start_timer.command_handler";
 import { createStartTimerCommand } from "../../../src/shared/domain/timer/start_timer.command";

@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { type CommandStatus, EventBus, Success } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { LogActivityCommandHandler } from "../../../src/main/application/log_activity.command_handler";
 import { createLogActivityCommand } from "../../../src/shared/domain/activity/log_activity.command";

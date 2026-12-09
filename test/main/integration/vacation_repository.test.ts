@@ -3,8 +3,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import { beforeEach, describe, expect, it } from "vitest";
-
 import {
   createVacation,
   type VacationState,

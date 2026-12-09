@@ -1,7 +1,5 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
-import { describe, expect, it } from "vitest";
-
 import { GetRecentActivitiesQueryHandler } from "../../../src/main/application/get_recent_activities.query_handler";
 import {
   createSettings,

@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { EventBus, Success } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { ExportTimesheetCommandHandler } from "../../../src/main/application/export_timesheet.command_handler";
 import { createExportTimesheetCommand } from "../../../src/shared/domain/activity/export_timesheet.command";

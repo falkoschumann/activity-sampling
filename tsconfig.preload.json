@@ -1,0 +1,13 @@
+{
+  "extends": "@muspellheim/scripts/tsconfig/electron-preload.json",
+  "compilerOptions": {
+    "composite": true,
+    "types": [
+      "@muspellheim/scripts/globals/node",
+      "@muspellheim/scripts/globals/vitest",
+      "electron"
+    ],
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.preload.tsbuildinfo"
+  },
+  "include": ["src/preload/**/*.ts", "src/shared/**/*.ts"]
+}

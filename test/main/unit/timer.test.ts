@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { EventBus, MessageRouter, MessageTracker } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { TimerProcessManager } from "../../../src/main/application/timer.process_manager";
 import { createTickTimerCommand } from "../../../src/shared/domain/timer/tick_timer.command";

@@ -1,7 +1,5 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
-import { describe, expect, it } from "vitest";
-
 import { GetBurnUpQueryHandler } from "../../../src/main/application/get_burn_up.query_handler";
 import {
   type ActivityLoggedEvent,

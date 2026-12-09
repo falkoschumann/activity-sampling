@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
 import { EventBus, Success } from "@muspellheim/shared";
-import { describe, expect, it } from "vitest";
 
 import { ChangeSettingsCommandHandler } from "../../../src/main/application/change_settings.command_handler";
 import {

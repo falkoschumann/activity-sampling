@@ -1,7 +1,5 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
-import { describe, expect, it } from "vitest";
-
 import { countWorkingHours } from "../../../src/shared/domain/services/calendar.service";
 import { createHoliday } from "../../../src/shared/domain/holiday/holiday.aggregate";
 import { createVacation } from "../../../src/shared/domain/vacation/vacation.aggregate";

@@ -3,8 +3,6 @@
 import path from "node:path";
 import fsPromise from "node:fs/promises";
 
-import { describe, expect, it } from "vitest";
-
 import { EventStore } from "../../../src/main/infrastructure/event_store";
 import {
   type ActivityLoggedEventData,
