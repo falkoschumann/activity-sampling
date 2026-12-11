@@ -17,7 +17,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Create release
-        run: gh release create ${{ github.ref_name }} --verify-tag --generate-notes --draft
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --draft
   upload-assets:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -45,20 +45,17 @@ jobs:
       - name: Build distribution file
         shell: bash
         run: make dist
-      - name: Determine OS-specific distribution file
-        shell: bash
-        run: |
-          case $RUNNER_OS in
-            Linux) echo "DIST_FILE=./dist/*.deb" >> $GITHUB_ENV ;;
-            macOS) echo "DIST_FILE=./dist/*.dmg" >> $GITHUB_ENV ;;
-            Windows) echo "DIST_FILE=./dist/*.exe" >> $GITHUB_ENV ;;
-          esac
       - name: Upload distribution file
         shell: bash
         run: |
-          if [ -f "${DIST_FILE}" ]; then
-            gh release upload ${{ github.ref_name }} ${{ env.DIST_FILE }}
-          else
-            echo "Distribution file not found: ${DIST_FILE}"
+          shopt -s nullglob
+          case $RUNNER_OS in
+            Linux) dist_files=(./dist/*.deb) ;;
+            macOS) dist_files=(./dist/*.dmg) ;;
+            Windows) dist_files=(./dist/*.exe) ;;
+          esac
+          if [ ${#dist_files[@]} -eq 0 ]; then
+            echo "Distribution file not found for $RUNNER_OS"
             exit 1
           fi
+          gh release upload "$GITHUB_REF_NAME" "${dist_files[@]}"
