@@ -27,7 +27,7 @@ clean:
 	rm -rf node_modules/.cache
 
 distclean: clean
-	rm -rf dist
+	rm -rf dist $(SBOM_DIR)
 	rm -rf node_modules
 
 dist: build
@@ -48,7 +48,6 @@ sbom: prepare
 	syft version
 	mkdir -p $(SBOM_DIR)
 	syft dir:. \
-		--exclude './$(SBOM_DIR)/**' \
 		--source-name "$(SBOM_NAME)" \
 		--source-version "$(SBOM_VERSION)" \
 		-o cyclonedx-json=$(SBOM_DIR)/sbom.cdx.json \

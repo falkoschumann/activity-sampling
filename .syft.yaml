@@ -1,0 +1,8 @@
+# See https://github.com/anchore/syft/wiki/configuration
+
+exclude:
+  - "./dist/**"
+  - "./sbom/**"
+
+javascript:
+  include-dev-dependencies: true
