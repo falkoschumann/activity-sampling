@@ -6,6 +6,11 @@ JS := bun
 PM := bun
 RUN := bunx
 
+# SBOM configuration
+SBOM_DIR ?= sbom
+SBOM_NAME ?= $(shell bun -p "require('./package.json').name")
+SBOM_VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+
 # PlantUML configuration
 PLANTUML_FILES := $(wildcard docs/images/*.puml)
 DIAGRAM_FILES := $(subst .puml,.png,$(PLANTUML_FILES))
@@ -38,6 +43,17 @@ dev: prepare
 	$(PM) run dev
 
 doc: $(DIAGRAM_FILES)
+
+sbom: prepare
+	syft version
+	mkdir -p $(SBOM_DIR)
+	syft dir:. \
+		--exclude './$(SBOM_DIR)/**' \
+		--source-name "$(SBOM_NAME)" \
+		--source-version "$(SBOM_VERSION)" \
+		-o cyclonedx-json=$(SBOM_DIR)/sbom.cdx.json \
+		-o spdx-json=$(SBOM_DIR)/sbom.spdx.json \
+		-o text=$(SBOM_DIR)/sbom.txt
 
 esdm-visualizer:
 	docker run --rm --publish 4000:3000 --volume .:/data impierce/esdm-visualizer
@@ -102,7 +118,7 @@ endif
 
 .PHONY: \
 	all clean distclean dist \
-	start dev doc esdm-visualizer \
+	start dev doc sbom esdm-visualizer \
 	check fix \
 	test coverage watch e2e e2e-coverage \
 	build-docker build prepare version

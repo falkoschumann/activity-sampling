@@ -4,6 +4,7 @@
 data/
 dist/
 docs/README.html
+sbom/
 !test/**/data/
 testdata/
 tmp/
