@@ -50,9 +50,19 @@ sbom: prepare
 	syft dir:. \
 		--source-name "$(SBOM_NAME)" \
 		--source-version "$(SBOM_VERSION)" \
-		-o cyclonedx-json=$(SBOM_DIR)/sbom.cdx.json \
-		-o spdx-json=$(SBOM_DIR)/sbom.spdx.json \
-		-o text=$(SBOM_DIR)/sbom.txt
+		--output cyclonedx-json=$(SBOM_DIR)/sbom.cdx.json \
+		--output spdx-json=$(SBOM_DIR)/sbom.spdx.json \
+		--output text=$(SBOM_DIR)/sbom.txt
+
+vulnerabilities: sbom
+	grype version
+	grype $(SBOM_DIR)/sbom.spdx.json
+	grype $(SBOM_DIR)/sbom.spdx.json --output json > $(SBOM_DIR)/vulnerabilities.json
+
+licenses: sbom
+	grant version
+	grant list $(SBOM_DIR)/sbom.spdx.json
+	grant list $(SBOM_DIR)/sbom.spdx.json --output json > $(SBOM_DIR)/licenses.json
 
 esdm-visualizer:
 	docker run --rm --publish 4000:3000 --volume .:/data impierce/esdm-visualizer
@@ -117,7 +127,7 @@ endif
 
 .PHONY: \
 	all clean distclean dist \
-	start dev doc sbom esdm-visualizer \
+	start dev doc sbom vulnerabilities licenses esdm-visualizer \
 	check fix \
 	test coverage watch e2e e2e-coverage \
 	build-docker build prepare version
