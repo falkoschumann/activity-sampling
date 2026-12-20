@@ -4,10 +4,7 @@
     "composite": true,
     "lib": ["ESNext"],
     "tsBuildInfoFile": "./node_modules/.cache/tsconfig.main.tsbuildinfo",
-    "types": [
-      "@muspellheim/scripts/globals/node",
-      "@muspellheim/scripts/globals/vitest"
-    ]
+    "types": ["@muspellheim/scripts/globals/node"]
   },
   "include": ["src/main/**/*.ts", "src/shared/**/*.ts", "test/main/**/*.ts"]
 }

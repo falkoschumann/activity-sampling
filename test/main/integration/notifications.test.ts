@@ -1,5 +1,7 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
+import { describe, expect, it } from "vitest";
+
 import { NotificationsGateway } from "../../../src/main/infrastructure/notifications.gateway";
 
 describe("Notifications", () => {

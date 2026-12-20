@@ -1,5 +1,7 @@
 // Copyright (c) 2026 Falko Schumann. MIT license.
 
+import { describe, expect, it } from "vitest";
+
 import { GetStatisticsQueryHandler } from "../../../src/main/application/get_statistics.query_handler";
 import {
   type ActivityLoggedEvent,
